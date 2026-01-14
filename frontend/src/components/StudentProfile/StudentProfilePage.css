@@ -1,0 +1,57 @@
+/* 抵消 GameFrame 的 padding(40px)，让布局填满整个 1200x700 区域 */
+.sp-layout {
+  position: absolute;
+  top: -40px;
+  left: -40px;
+  right: -40px;
+  bottom: -40px;
+
+  /* 自己控制内部留白 */
+  padding: 40px;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px; /* 顶部区和底部区的间距 */
+}
+
+/* 顶部两块：占固定高度 */
+.sp-top-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 两个等宽列，左右排列 */
+  /* use percentage columns so the right column's outer edge aligns with the
+    ProgressSummary below after we enlarged the avatar/name on the left. */
+  gap: 24px;
+  /* make top row a fixed visual band so the top two cards have equal height;
+    set slightly shorter (220px) so more of the ProgressSummary below is visible */
+}
+
+.sp-card {
+  /* ensure children (cards) fill the top-row height */
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: stretch;
+}
+
+/* make the immediate child (the card section) fill the sp-card container */
+.sp-card > * {
+  height: 100%;
+}
+
+/* 底部区域占据剩余所有高度 */
+.sp-progress {
+  flex: 1 1 auto;
+  min-height: 0;
+
+  display: flex;
+}
+
+/* 让 ProgressSummaryWidget 占满 sp-progress */
+.sp-progress-card {
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  box-sizing: border-box;
+  border-radius: 40px;
+}

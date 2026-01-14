@@ -1,0 +1,230 @@
+/* Frame-level layout: 3 rows [header | middle | buttons] */
+.frameGrid {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 1rem;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Status row badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 0.5rem 1rem;
+  font-family: var(--font-chelsea, inherit);
+  font-size: 1.125rem; /* ~text-lg */
+}
+
+/* Zones container (the middle row) */
+.zonesGrid {
+  display: grid;
+  grid-template-rows: minmax(160px, 1fr) minmax(220px, 1fr);
+  gap: 1rem;
+  min-height: 0; /* critical to prevent overlap/overflow */
+}
+
+/* Two-column area (Private/Public) */
+.twoCol {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  min-height: 0;
+}
+
+@media (min-width: 768px) {
+  .frameGrid { gap: 1.5rem; }
+  .zonesGrid { gap: 1.5rem; grid-template-rows: minmax(180px, 1fr) minmax(260px, 1fr); }
+  .twoCol { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+}
+
+/* Zone box */
+.zoneBox {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;              /* lets inner scroller actually scroll */
+  border: 2px dashed #C9C9C9;
+  background: #F8F8F8;
+  border-radius: 16px;
+  padding: 0.75rem;
+}
+
+.zoneBoxActive {
+  border-color: rgba(117, 64, 36, 0.6);
+  background: #fff;
+}
+
+.zoneTitle {
+  user-select: none;
+  color: #754024;
+  font-size: 1.5rem; /* text-2xl */
+  margin-bottom: 0.75rem;
+}
+@media (min-width: 768px) {
+  .zoneTitle { font-size: 1.875rem; margin-bottom: 1rem; } /* text-3xl */
+}
+
+/* The flex-wrap area for cards */
+/* ---------- Scrollbar styling for each zone ---------- */
+.zoneInner::-webkit-scrollbar {
+  height: 8px;               /* horizontal scrollbar thickness */
+  width: 8px;                /* vertical scrollbar thickness (if any) */
+}
+
+.zoneInner::-webkit-scrollbar-track {
+  background: #E5E5E5;       /* light grey track */
+  border-radius: 10px;
+}
+
+.zoneInner::-webkit-scrollbar-thumb {
+  background: #A8A8A8;       /* the scrollbar itself */
+  border-radius: 10px;
+}
+
+.zoneInner::-webkit-scrollbar-thumb:hover {
+  background: #888;          /* darker grey on hover */
+}
+
+.zoneInner {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  scrollbar-width: thin;
+  scrollbar-color: #A8A8A8 #E5E5E5;  /* thumb | track */
+}
+@media (min-width: 768px) {
+  .zoneInner { gap: 1.2rem; }
+}
+
+/* Card */
+.card {
+  user-select: none;
+  cursor: grab;
+  background: #fff;
+  border: 1px solid #E6E6E6;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  padding: 0.5rem;
+  text-align: center;
+  transition: transform 120ms ease;
+  width: 110px;                 /* reduced to allow multiple rows */
+  height: 110px;
+  flex-shrink: 0;               /* prevent flex from shrinking */
+}
+.card:active { cursor: grabbing; }
+
+@media (min-width: 768px) {
+  .card { width: 100px; padding: 0.5rem; }
+}
+
+/* Card image box keeps aspect and prevents overflow */
+.cardImageBox {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #FAFAFA;
+  display: grid;
+  place-items: center;
+  margin-bottom: 0.25rem;
+}
+.cardImage {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.cardLabel {
+  color: #754024;
+  font-size: 0.875rem;  /* reduced from 1rem */
+  line-height: 1.2;
+}
+@media (min-width: 768px) {
+  .cardLabel { font-size: 0.875rem; }
+}
+
+/* Button row helper so the legend can push right */
+.buttonRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+.pushRight { margin-left: auto; }
+
+/* === Modal === */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.5); /* ~gray-900/50 */
+  display: grid;
+  place-items: center;
+  z-index: 1000;
+  /* small fade-in */
+  animation: fadeIn 120ms ease-out;
+}
+
+.modalCard {
+  width: min(560px, 92vw);
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+  padding: 1.25rem 1.25rem 1rem;
+  border: 1px solid #E6E6E6;
+  text-align: center;
+}
+
+.modalTitle {
+  font-family: var(--font-chelsea, inherit);
+  color: #754024;
+  font-size: 1.75rem;
+  margin: 0.25rem 0 0.25rem;
+}
+
+.modalText {
+  color: #4A4A4A;
+  font-size: 1.125rem;
+  margin: 0.25rem 0 1rem;
+}
+
+.modalButtons {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.modalPrimary {
+  background: #F3D34A;
+  color: #754024;
+  border: none;
+  border-radius: 14px;
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.modalPrimary:hover { filter: brightness(0.96); }
+
+.modalSecondary {
+  background: #ffffff;
+  color: #754024;
+  border: 1px solid #E0E0E0;
+  border-radius: 14px;
+  padding: 0.75rem 1.25rem;
+}
+
+.modalSecondary:hover { background: #FAFAFA; }
+
+@keyframes fadeIn {
+  from { opacity: 0 }
+  to   { opacity: 1 }
+}

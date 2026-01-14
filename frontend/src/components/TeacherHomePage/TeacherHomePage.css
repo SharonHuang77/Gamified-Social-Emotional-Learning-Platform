@@ -1,0 +1,106 @@
+/* 整个页面绿色背景，居中放一块 1200x700 的区域 */
+.th-wrapper {
+  /* 抵消 GameFrame 的外部 padding(40px)，让布局占满整个 1200x700 区域 */
+  position: absolute;
+  top: -40px;
+  left: -40px;
+  right: -40px;
+  bottom: -40px;
+
+  /* 自己控制内部留白 */
+  padding: 40px;
+  box-sizing: border-box;
+
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+}
+
+/* 内容区域：宽 1200，高 700，里面两张卡片 + 固定间距 */
+.th-content {
+  width: 100%;
+  height: 60%;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 24px; /* small gap between the two cards */
+  background: transparent;
+  padding: 0; /* no extra inset; .th-wrapper already provides padding */
+}
+
+/* 通用卡片：宽 520，高 700，独立米黄色背景 */
+.th-card-frame {
+  flex: 1 1 0; /* grow to fill available space equally */
+  width: auto; /* let flex control width */
+  height: 100%; /* fill GameFrame height (minus padding) */
+  background: #fff8e7;
+  border-radius: 24px;
+  box-sizing: border-box;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* 标题 */
+.th-card-title {
+  font-family: "Chelsea Market", system-ui, sans-serif;
+  font-size: 40px;
+  color: #754024;
+  margin: 0;
+}
+
+/* 卡片中间内容区（头像 / 进度条） */
+.th-card-body {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 底部圆按钮 */
+.th-card-arrow-wrapper {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #f3deaa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.th-card-arrow {
+  font-size: 40px;
+  color: #3f5f2b;
+}
+
+/* Student Overview 头像图 */
+.th-avatar-wrapper {
+  width: 160px;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.th-avatar-img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Class Progress 进度条图片 */
+.th-progress-image-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.th-progress-image {
+  width: 90%;
+  height: auto;
+  object-fit: contain;
+}

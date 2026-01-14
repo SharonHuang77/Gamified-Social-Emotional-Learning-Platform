@@ -1,0 +1,57 @@
+/* Palette inspired by your screenshot */
+:root {
+  --signin-green-bg: #7ab05b;    /* page background green */
+  --signin-panel:    #cfe06a;    /* panel lime */
+  --signin-btn:      #f3962d;    /* orange button */
+  --signin-text:     #ffffff;    /* white on button */
+  --signin-radius:   18px;
+}
+
+body {
+  background: linear-gradient(0deg, #5a8f47 0%, #6ca152 100%); /* soft green backdrop */
+}
+
+.signin-card-container {
+  padding: 1rem;
+}
+
+.signin-card {
+  background: var(--signin-panel);
+  border-radius: var(--signin-radius);
+  max-width: 420px;
+  width: 100%;
+}
+
+.signin-card .form-label {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.signin-card .form-control {
+  border-radius: 10px;
+  border: none;
+}
+
+.input-group .password-toggle {
+  border: none;
+}
+
+.signin-btn {
+  background: var(--signin-btn);
+  color: var(--signin-text);
+  border: none;
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  letter-spacing: 1px;
+}
+
+.signin-btn:disabled {
+  opacity: 0.7;
+}
+
+.card,
+.form-control,
+.btn {
+  box-shadow: none !important;
+  outline: none !important;
+}

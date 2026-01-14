@@ -1,0 +1,149 @@
+/* Fill the GameFrame area and give a 50% white soft background */
+.container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 12px;
+  border-radius: 24px;
+  box-sizing: border-box;
+  font-family: "Chelsea Market", cursive;
+}
+
+/* Top bar: dropdown + search, fixed height */
+.topSection {
+  background: #FFF8E7;
+  border-radius: 24px;
+  padding: 16px 20px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  align-items: center;
+}
+
+/* Unit select cluster */
+.unitWrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.unitLabel {
+  font-size: 28px;
+  color: #754024;
+}
+
+.dropdown {
+  background: #ECE5CA;             /* requested color */
+  border: 2px solid #d6c6a6;
+  border-radius: 16px;
+  padding: 10px 16px;
+  font-size: 24px;
+  color: #754024;
+  outline: none;
+}
+
+/* Search sits to the right and stretches nicely */
+.searchWrap {
+  width: 100%;
+}
+
+/* Table card fills the rest; header stays, rows scroll */
+.tableSection {
+  background: #FFF8E7;
+  border-radius: 24px;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;   /* allow flex child to shrink */
+  flex: 1;         /* take remaining height in GameFrame */
+}
+
+/* Three equal columns with space between */
+.headerRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  column-gap: 24px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.header {
+  font-size: 28px;
+  color: #754024;
+}
+
+/* Scroll area for rows only (header is outside scroll) */
+.tableBody {
+  overflow-y: auto;
+  min-height: 0;
+  flex: 1;
+  padding-right: 6px; /* room for scrollbar */
+}
+/* ---------- Scrollbar styling for the scrollable table ---------- */
+.tableBody::-webkit-scrollbar {
+  width: 8px;
+}
+
+.tableBody::-webkit-scrollbar-track {
+  background: #E5E5E5;     /* light grey */
+  border-radius: 10px;
+}
+
+.tableBody::-webkit-scrollbar-thumb {
+  background: #A8A8A8;     /* medium grey */
+  border-radius: 10px;
+}
+
+.tableBody::-webkit-scrollbar-thumb:hover {
+  background: #888888;     /* darker on hover */
+}
+
+/* Each row in three equal columns */
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  column-gap: 24px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px dashed rgba(117, 64, 36, 0.15);
+}
+
+.name {
+  font-size: 28px;
+  color: #754024;
+  text-align: center;
+}
+
+/* Buttons: solid green for done; light green for not */
+.doneBtn {
+  background: #6c9747;
+  color: #ffffff;
+  font-size: 26px;
+  border-radius: 20px;
+  padding: 10px 0;
+  border: none;
+  width: 150px;
+  justify-self: center;
+}
+
+.notBtn {
+  background: #e4f1c8;
+  color: #5e7c41;
+  font-size: 26px;
+  border-radius: 20px;
+  padding: 10px 0;
+  border: none;
+  width: 150px;
+  justify-self: center;
+}
+
+/* Empty state */
+.empty {
+  color: #754024;
+  opacity: 0.7;
+  text-align: center;
+  padding: 24px 0;
+  font-size: 22px;
+}

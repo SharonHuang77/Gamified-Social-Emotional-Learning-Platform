@@ -1,0 +1,11 @@
+/* DialogueGame hover and interaction effects */
+
+.dialogue-option {
+  cursor: pointer;
+  will-change: transform, box-shadow;
+}
+
+.dialogue-option:active {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 0 0 #C8D0EC, 0 8px 12px rgba(0, 0, 0, 0.1) !important;
+}

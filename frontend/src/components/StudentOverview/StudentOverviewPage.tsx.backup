@@ -1,0 +1,88 @@
+import React, { useState } from "react";
+import GameFrame from "../GameFrame"; // ✅ 套在同样的 GameFrame 里
+import "./StudentOverviewPage.css";
+import SearchBar from "../SearchBar";
+import StudentInfoCard from "../StudentInfoCard";
+
+const avatar = "/assets/profile_icon.png";
+
+const students = [
+  { name: "Student 1", studentId: "12345678", grade: "Grade 5", school: "Sunnyville Elementary School" },
+  { name: "Student 2", studentId: "12345679", grade: "Grade 5", school: "Sunnyville Elementary School" },
+  { name: "Student 3", studentId: "12345680", grade: "Grade 5", school: "Sunnyville Elementary School" },
+  { name: "Student 4", studentId: "12345681", grade: "Grade 5", school: "Sunnyville Elementary School" },
+  { name: "Student 5", studentId: "12345682", grade: "Grade 5", school: "Sunnyville Elementary School" },
+  { name: "Student 6", studentId: "12345683", grade: "Grade 5", school: "Sunnyville Elementary School" },
+];
+
+const StudentOverviewPage: React.FC = () => {
+  const [query, setQuery] = useState("");
+
+  const filtered = students.filter((s) => {
+    const q = query.toLowerCase();
+    return (
+      s.name.toLowerCase().includes(q) ||
+      s.studentId.includes(q) ||
+      s.school.toLowerCase().includes(q)
+    );
+  });
+
+  return (
+    <div className="w-full px-4 py-6">
+      <GameFrame background="rgba(255,255,255,0.3)">
+        {/* Match ClassProgress: fill the GameFrame area and use the same inner spacing */}
+        <div
+          style={{
+            width: "100%",
+            height: "100%",
+            display: "flex",
+            flexDirection: "column",
+            gap: 16,
+            padding: 12,
+            borderRadius: 24,
+            boxSizing: "border-box",
+            background: "#DDE3B5",
+            fontFamily: "Chelsea Market, system-ui, sans-serif",
+          }}
+        >
+        {/* 搜索栏 */}
+        <div style={{ marginBottom: 16, width: "100%", display: "flex", justifyContent: "center" }}>
+          <SearchBar onSearch={setQuery} placeholder="Search Student" />
+        </div>
+
+        {/* 学生卡片区域 */}
+        <div
+          style={{
+            flex: 1,
+            width: "100%",
+            display: "grid",
+            gridTemplateColumns: "repeat(2, 1fr)",
+            gap: "20px 24px",
+            overflowY: "auto",
+          }}
+        >
+          {filtered.map((stu) => (
+            <StudentInfoCard
+              key={stu.studentId}
+              name={stu.name}
+              studentId={stu.studentId}
+              grade={stu.grade}
+              school={stu.school}
+              avatarUrl={avatar}
+              fixedSize={false}
+              style={{
+                width: "100%",
+                minHeight: 130,
+                background: "#FFF8E7",
+                borderRadius: 20,
+              }}
+            />
+          ))}
+        </div>
+        </div>
+      </GameFrame>
+    </div>
+  );
+};
+
+export default StudentOverviewPage;
